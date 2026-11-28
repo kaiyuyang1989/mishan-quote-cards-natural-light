@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>米杉金句卡片 · 自然光升级版</title><style>
+:root{--ink:#233a38;--muted:#67746e;--line:#d9dfd8;--paper:#f8faf7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC",sans-serif}
+header{max-width:1150px;margin:auto;padding:40px 24px 22px}h1{font-family:"Songti SC",serif;font-size:32px;font-weight:500;margin:0 0 10px}header p{margin:0;color:var(--muted);line-height:1.7}header p+p{margin-top:8px}
+.tools{max-width:1150px;margin:0 auto 20px;padding:0 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}input,select{background:white;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px;color:var(--ink)}input{min-width:240px;flex:1}.count{color:var(--muted);font-size:14px}.note{font-size:13px;color:var(--muted);margin:-10px 0 14px}
+main{max-width:1150px;margin:auto;padding:0 24px 60px;display:grid;gap:22px}.card{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:24px;background:white;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 5px 25px #253a380c}.card[hidden]{display:none}.image{display:block}.image img{display:block;width:100%;aspect-ratio:1;object-fit:contain;border-radius:5px}.details{padding:10px 4px;display:flex;flex-direction:column}.eyebrow{font-size:14px;letter-spacing:.08em;color:var(--muted);margin-bottom:22px}.caption{font-family:"Songti SC",serif;font-size:26px;line-height:1.65;white-space:normal;flex:1}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:25px}button,.actions a{font:inherit;font-size:15px;padding:11px 18px;border-radius:7px;cursor:pointer;text-decoration:none}button{background:var(--ink);border:1px solid var(--ink);color:white}.actions a{border:1px solid var(--line);color:var(--ink);background:white}
+@media(max-width:720px){header{padding-top:25px}h1{font-size:25px}main{padding:0 14px 35px;gap:15px}.tools{padding:0 14px}.card{display:block;padding:12px}.details{padding:16px 5px 5px}.eyebrow{margin-bottom:10px}.caption{font-size:22px}}
+</style></head><body><header><h1>米杉金句卡片 · 自然光升级版</h1><p>以真实自然摄影和舒适的中文排版逐张升级。每张海报与提问文案一一对应，可筛选、复制文案并保存高清原图。</p><p>已完成 1 / 353 张；其余卡片正在逐批制作。手机或微信内如“保存海报”没有响应，可点击图片打开原图后长按保存。</p></header><div class="tools"><select id="book" aria-label="按书籍筛选" onchange="filterCards()"><option value="">全部书籍</option><option>由心咨询</option><option>内在拥抱</option></select><input id="search" aria-label="搜索编号或卡片内容" type="search" placeholder="搜索编号或卡片内容" oninput="filterCards()"><span class="count" id="count" aria-live="polite"></span></div><main><article class="card" data-group="内在拥抱" data-search="内在拥抱 · 053 当我们敞开心灵，爱就是我们可以挖掘的温暖的力量。"><a class="image" href="卡片/内在拥抱_053.jpg" target="_blank" rel="noopener" title="打开高清海报"><img src="卡片/内在拥抱_053.jpg" alt="内在拥抱 · 053" loading="lazy"></a><div class="details"><div class="eyebrow">内在拥抱 · 053</div><div class="caption">#内在拥抱<br>当你愿意敞开心灵，可以挖掘出哪一种温暖的力量？</div><div class="actions"><button type="button" onclick="copyCaption('内在拥抱_053', this)">复制文案</button><a href="卡片/内在拥抱_053.jpg" download="内在拥抱_053.jpg">保存海报</a></div></div></article></main><script>const captions={"内在拥抱_053": "#内在拥抱\n当你愿意敞开心灵，可以挖掘出哪一种温暖的力量？"};
+async function copyCaption(id,button){
+ const value=captions[id];
+ let copied=false;
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value);copied=true}}catch(e){}
+ if(!copied){
+  const t=document.createElement('textarea');t.value=value;t.style.position='fixed';t.style.left='-9999px';document.body.appendChild(t);
+  try{t.select();copied=document.execCommand('copy')}catch(e){}finally{t.remove()}
+ }
+ const old=button.textContent;button.textContent=copied?'已复制':'复制未成功';setTimeout(()=>button.textContent=old,1800);
+}
+function filterCards(){const group=document.getElementById('book').value;const query=document.getElementById('search').value.trim();let count=0;document.querySelectorAll('.card').forEach(card=>{const show=(!group||card.dataset.group===group)&&(!query||card.dataset.search.includes(query));card.hidden=!show;if(show)count++});document.getElementById('count').textContent=`共 ${count} 张`}
+filterCards();
+</script></body></html>
